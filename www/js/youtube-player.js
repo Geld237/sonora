@@ -91,7 +91,8 @@ class YouTubeMedia extends EventTarget {
     this.ensurePlayer()
       .then(() => {
         if (this.pendingId !== id) return;
-        this.player.loadVideoById(id);
+        const at = this.startAt || 0; this.startAt = 0;
+        this.player.loadVideoById(at ? { videoId: id, startSeconds: at } : id);
         if (!this.wantPlay) setTimeout(() => { try { if (!this.wantPlay) this.player.pauseVideo(); } catch (_) {} }, 300);
       })
       .catch(() => { this.lastError = -1; this.emit('error'); });
@@ -195,7 +196,7 @@ class RelayYouTubeMedia extends YouTubeMedia {
     this.pendingId = id;
     this.state = 3; this.t = 0; this.d = 0;
     this.ensurePlayer()
-      .then(() => { if (this.pendingId === id) this.send({ cmd: 'load', id, play: this.wantPlay }); })
+      .then(() => { const at = this.startAt || 0; this.startAt = 0; if (this.pendingId === id) this.send({ cmd: 'load', id, play: this.wantPlay, start: at }); })
       .catch(() => { this.lastError = -1; this.emit('error'); });
   }
   get src() { return this.pendingId || ''; }

@@ -851,18 +851,24 @@ function drawRound() {
 /** Lance l'extrait ; appelle onStart quand le son démarre, onFail si le titre est indisponible. */
 function playClip(answer, onStart, onTick, onFail) {
   player.shuffle = false; player.repeat = 'off';
+  // L'extrait démarre directement vers le tiers du titre (avant : début du titre puis saut, donc deux chargements)
+  const known = answer.duration || 0;
+  const target = known > 90 ? Math.floor(known * 0.35) : 0;
+  player.startAt = target;
   player.playList([answer], 0).catch(() => {});
   const t0 = Date.now();
-  let seeked = false;
+  let seeked = !!target;
   clearInterval(game.tick);
   game.tick = setInterval(() => {
     if (!game || game.answer !== answer) return;
     const el = player.el;
     if (game.phase === 'load') {
-      if (game.failed || Date.now() - t0 > 9000) { game.failed = false; clearInterval(game.tick); onFail(); return; }
+      // 15 s : une publicité YouTube peut passer avant l'extrait (une vraie erreur, elle, passe tout de suite au suivant)
+      if (game.failed || Date.now() - t0 > 15000) { game.failed = false; clearInterval(game.tick); onFail(); return; }
       if (player.current?.key === answer.key && !el.paused && el.currentTime > 0.2) {
         const dur = answer.duration || (isFinite(el.duration) ? el.duration : 0);
-        game.clipStart = 0;
+        game.clipStart = target;
+        if (target && el.currentTime < target - 3) { try { el.currentTime = target; } catch (_) {} } // lecteur qui ignore le départ demandé
         if (!seeked && dur > 90) { seeked = true; game.clipStart = Math.floor(dur * 0.35); try { el.currentTime = game.clipStart; } catch (_) {} }
         game.phase = 'play'; game.t0 = Date.now(); game.skips = 0;
         onStart();
@@ -1088,6 +1094,7 @@ function guestPlayClip(clip) {
   if (!clip?.t) { g.t0 = Date.now(); return; }
   const track = hydrate(clip.t);
   player.shuffle = false; player.repeat = 'off';
+  player.startAt = clip.start > 1 ? Math.floor(clip.start) : 0; // départ directement au bon moment
   player.playList([track], 0).catch(() => {});
   const t0 = Date.now();
   let started = false;
@@ -1097,7 +1104,7 @@ function guestPlayClip(clip) {
     const el = player.el;
     if (!started && player.current?.key === track.key && !el.paused && el.currentTime > 0.2) {
       started = true; g.needTap = false; g.t0 = Date.now();
-      if (clip.start > 1) { try { el.currentTime = clip.start; } catch (_) {} }
+      if (clip.start > 1 && el.currentTime < clip.start - 3) { try { el.currentTime = clip.start; } catch (_) {} }
       renderGame();
     } else if (!started && Date.now() - t0 > 3000 && !g.needTap) { g.needTap = true; g.t0 = Math.min(g.t0, Date.now()); renderGame(); } // le téléphone attend un geste pour lancer le son
   }, 250);

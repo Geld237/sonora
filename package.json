@@ -1,7 +1,7 @@
 {
   "name": "sonora",
   "productName": "Enora",
-  "version": "1.12.5",
+  "version": "1.12.6",
   "description": "Enora — musique, films, radio et YouTube sans publicité, en ligne et hors-ligne (Windows + iPhone)",
   "main": "electron/main.js",
   "author": "Geld237",

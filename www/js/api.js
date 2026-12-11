@@ -635,7 +635,8 @@ async function multiSearch(cacheId, queries, { region, recent, order = '' }) {
   let lastError = null;
   const tokens = [];
   const list = isWebApp() && key ? queries.slice(0, 2) : queries;
-  for (const q of list) {
+  // Toutes les recherches partent en même temps (avant : l'une après l'autre, plusieurs secondes chacune)
+  const searchOne = async (q) => {
     try {
       let l = [];
       const viaApi = async () => { try { return await apiSearch(q, { region, recent, recentDays: recent ? 60 : 0, order }, key); } catch (e) { lastError = e; return []; } };
@@ -648,10 +649,12 @@ async function multiSearch(cacheId, queries, { region, recent, order = '' }) {
         l = await viaInternal();
         if (!l.length && key) l = await viaApi();
       }
-      if (l.token) tokens.push(l.token);
-      out = mergeTracks(out, l);
-    } catch (e) { lastError = e; }
-    if (out.length >= TARGET) break;
+      return l;
+    } catch (e) { lastError = e; return []; }
+  };
+  for (const l of await Promise.all(list.map(searchOne))) {
+    if (l.token) tokens.push(l.token);
+    out = mergeTracks(out, l);
   }
   // Pages suivantes de YouTube (applications) tant qu'il manque des titres
   const used = new Set();

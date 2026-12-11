@@ -46,7 +46,7 @@
   function run(m) {
     if (!ready) { if (m.cmd === 'load') pending = m; return; }
     try {
-      if (m.cmd === 'load') { m.play ? player.loadVideoById(String(m.id)) : player.cueVideoById(String(m.id)); }
+      if (m.cmd === 'load') { var o = { videoId: String(m.id), startSeconds: Math.max(0, +m.start || 0) }; m.play ? player.loadVideoById(o) : player.cueVideoById(o); }
       else if (m.cmd === 'play') player.playVideo();
       else if (m.cmd === 'pause') player.pauseVideo();
       else if (m.cmd === 'stop') player.stopVideo();

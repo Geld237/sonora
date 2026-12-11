@@ -160,6 +160,12 @@ class Player extends EventTarget {
     }
     this.el = next;
     this.el.volume = this.volume;
+    // Départ à un moment précis (blind test) : demandé au lecteur dès le chargement, sans recharger ensuite
+    const at = this.startAt || 0; this.startAt = 0;
+    if (at && src) {
+      if (next === ytMedia) ytMedia.startAt = at;
+      else { const el = next; el.addEventListener('loadedmetadata', () => { if (this.el === el) try { el.currentTime = at; } catch (_) {} }, { once: true }); }
+    }
     if (!src) { this.el.pause(); this.emit('change'); this.onError(); return; }
     this.el.src = src;
     this.el.preload = 'auto';
