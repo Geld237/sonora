@@ -729,3 +729,8 @@ body.frameless .lyrics.lyr-full { padding-top: 56px; }
 body.frameless .lyrics.lyr-full::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: 44px; -webkit-app-region: drag; }
 body.frameless #np button, body.frameless #np select, body.frameless #np input, body.frameless .lyr-tools { -webkit-app-region: no-drag; }
 .lyrics.lyr-full { padding-top: calc(22px + var(--safe-t)); padding-bottom: calc(22px + var(--safe-b)); }
+
+/* Site de films / TV en plein écran (ordinateur) : seule la page reste visible */
+body.web-full #web-container { position: fixed; inset: 0; z-index: 1000; padding-top: 0; }
+body.web-full #web-container .yt-bar { display: none; }
+#np-fs { margin-left: auto; }

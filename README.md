@@ -24,6 +24,10 @@ Lecteur : lecture/pause, suivant/précédent, aléatoire, répétition (tout / u
 ## Nouveautés 1.12.3
 - **iPhone** : source **SideStore** officielle (`enora-source.json`, publiée avec chaque version). Une fois ajoutée dans SideStore, chaque mise à jour d'Enora s'installe d'un toucher, sans ordinateur.
 
+## Nouveautés 1.12.7
+- **Plein écran pour les films** : bouton plein écran en haut du lecteur pour les films classiques et les vidéos (ou double-clic sur l'image). Sur iPhone, c'est le lecteur plein écran d'Apple.
+- **Plein écran pour les sites de films et TV** : sur ordinateur, bouton plein écran dans la barre du site (Échap pour revenir). Sur iPhone, le bouton plein écran des lecteurs des sites est maintenant autorisé (iOS 15.4 et plus). Sur Android, le bouton plein écran des sites fonctionnait déjà.
+
 ## Nouveautés 1.12.6
 - **Blind test plus rapide** : les recherches de titres d'une catégorie partent toutes en même temps (avant : l'une après l'autre), et chaque extrait démarre directement au bon moment du titre au lieu de commencer au début puis de sauter (un seul chargement au lieu de deux). Même chose sur les téléphones des joueurs en mode « son sur tous les téléphones ».
 - **Moins d'extraits sautés** : un extrait a maintenant 15 s pour démarrer (une publicité YouTube peut passer avant) ; une vraie erreur passe toujours tout de suite au titre suivant.

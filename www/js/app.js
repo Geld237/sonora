@@ -2311,6 +2311,26 @@ async function openSite(url) {
   window.open(url, '_blank');
 }
 
+/** Plein écran d'une vidéo (films classiques, vidéos du téléphone). Sur iPhone, lecteur vidéo plein écran d'Apple. */
+function videoFullscreen() {
+  const v = videoElement;
+  if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+  if (v.requestFullscreen) v.requestFullscreen().catch(() => { try { v.webkitEnterFullscreen?.(); } catch (_) {} });
+  else if (v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); } catch (_) {} }
+}
+$('#np-fs').onclick = videoFullscreen;
+videoElement.addEventListener('dblclick', videoFullscreen);
+
+/** Site ouvert en plein écran (ordinateur) : la page occupe tout l'écran, Échap pour revenir. */
+function webFullscreen(on) {
+  document.body.classList.toggle('web-full', on);
+  if (on) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    toast('Plein écran : appuyez sur Échap pour revenir', 3000);
+  } else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('web-full')) document.body.classList.remove('web-full'); });
+
 function showWebPanel(url) {
   const c = $('#web-container');
   if (!webBuilt) {
@@ -2323,6 +2343,7 @@ function showWebPanel(url) {
         <button class="icon-btn" id="w-reload" title="Recharger">⟳</button>
         <form id="w-form" style="flex:1;display:flex"><input id="w-addr" placeholder="Adresse du site" /></form>
         <button class="icon-btn" id="w-save" title="Ajouter à mes sites">${I.star}</button>
+        <button class="icon-btn" id="w-full" title="Plein écran">${I.expand}</button>
         <span class="yt-shield">${I.shield}<span>Publicités et pop-ups bloquées</span></span>
       </div>`;
     const wv = document.createElement('webview');
@@ -2334,6 +2355,7 @@ function showWebPanel(url) {
     $('#w-back').onclick = () => { try { if (wv.canGoBack()) wv.goBack(); } catch (_) {} };
     $('#w-fwd').onclick = () => { try { if (wv.canGoForward()) wv.goForward(); } catch (_) {} };
     $('#w-reload').onclick = () => wv.reload();
+    $('#w-full').onclick = () => webFullscreen(true);
     $('#w-form').onsubmit = (e) => {
       e.preventDefault();
       const u = normalizeUrl($('#w-addr').value);
@@ -3050,6 +3072,7 @@ function updateNowPlaying() {
   const isYt = t.kind === 'youtube';
   const showYt = isYt && !getAudioOnly();
   videoElement.classList.toggle('hidden', !isVideo);
+  $('#np-fs').classList.toggle('hidden', !isVideo); // vidéos YouTube : le bouton plein écran est dans leur lecteur
   $('#np-yt-slot').classList.toggle('hidden', !showYt);
   $('#np-cover').classList.toggle('hidden', isVideo || showYt);
   $('#np-mode').classList.toggle('hidden', !isYt);

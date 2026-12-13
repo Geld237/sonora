@@ -119,6 +119,8 @@ final class YouTubeViewController: UIViewController, WKNavigationDelegate, WKUID
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
+        // Bouton « plein écran » des lecteurs des sites (pas seulement la vidéo seule)
+        if #available(iOS 15.4, *) { config.preferences.isElementFullscreenEnabled = true }
         config.websiteDataStore = .default()
 
         let content = config.userContentController

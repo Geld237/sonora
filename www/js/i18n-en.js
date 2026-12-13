@@ -97,6 +97,8 @@ export const EN = {
   'Basses renforcées': 'Bass boost', 'Voix': 'Vocal', 'Aigus renforcés': 'Treble boost', 'Soirée': 'Party', 'Acoustique': 'Acoustic', 'Normalisation du volume': 'Volume normalization',
   'Son d\'origine': 'Original sound', 'Tous les titres au même niveau': 'All tracks at the same level', 'Fondu enchaîné': 'Crossfade',
   'Précharger les titres suivants': 'Preload upcoming tracks',
+  'Plein écran : appuyez sur Échap pour revenir': 'Full screen: press Esc to go back',
+  'Plein écran': 'Full screen',
   'Évite les coupures : les prochains titres Audius, Internet Archive et podcasts sont chargés pendant l\'écoute, gardés en mémoire puis effacés. Désactivé en économie de données. Impossible pour YouTube, dont les règles l\'interdisent.': 'Avoids interruptions: the next Audius, Internet Archive and podcast tracks are loaded while you listen, kept in memory, then erased. Off in data saver mode. Not possible for YouTube, whose rules forbid it.',
   '2 titres': '2 tracks', '3 titres': '3 tracks', '5 titres': '5 tracks',
   'Le titre suivant commence pendant que le précédent se termine (fichiers de votre appareil).': 'The next track starts while the previous one ends (files on your device).', '3 secondes': '3 seconds', '6 secondes': '6 seconds', '10 secondes': '10 seconds',
